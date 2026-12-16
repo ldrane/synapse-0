@@ -1,0 +1,11 @@
+venv/
+.env
+__pycache__/
+generated_*.py
+*.pyc
+synapse_core.egg-info/
+.pytest_cache/
+.synapse/
+.DS_Store
+
+.scratch/

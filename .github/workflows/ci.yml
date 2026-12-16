@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e ".[dev,groq,openai]"
+      - name: Tests (offline, no API key)
+        run: python -m pytest -q -p no:cacheprovider
+      - name: Corpus
+        run: python -m benchmarks.live_eval --dry-run
+      - name: Every README number matches its results file
+        run: python scripts/check_readme_numbers.py
+      - name: The cost-curve figure matches its data
+        run: python scripts/plot_cost_curve.py --check
+      - name: Every report number matches its results file
+        run: python scripts/check_readme_numbers.py docs/REPORT.md
