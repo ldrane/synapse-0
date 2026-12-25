@@ -136,6 +136,12 @@ targets a different setting: a live stream whose formats change while it runs, o
 per layout, repair of only the layout that changed, statistical audits after promotion, and no
 served answer that failed a check. Response caches, including semantic ones, return stored answers
 for similar prompts and cannot produce a value they have never seen; a parser can.
+LILAC (Jiang et al., FSE 2024) parses logs with an LLM and an adaptive cache of the templates it
+produces, cutting LLM queries by orders of magnitude on Loghub, the benchmark family of the real-world
+domain here; it extracts log templates, while SYNAPSE-0 extracts typed fields under a schema with
+provenance checks and post-promotion audits. FrugalGPT (Chen, Zaharia and Zou, 2023) cascades models
+from cheapest to most expensive and reports up to 98% lower cost at the accuracy of the best single
+model; SYNAPSE-0's fallback is a two-tier cascade of that kind, with a first tier that calls no model.
 
 ## 7. Limits and next steps
 

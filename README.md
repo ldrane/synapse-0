@@ -347,6 +347,16 @@ extraction on quality. SYNAPSE-0 starts from the same insight and targets a diff
 | A wrong answer | Measured in aggregate (F1) | An answer that fails a check is never served; a sequential test (SPRT) on audits quarantines a parser that starts to drift |
 | Evaluation | 16 real-world settings, 10K documents each | 450 synthetic records in 3 domains, 150 real log lines, two models (so far) |
 
+**LILAC** ([Jiang et al., FSE 2024](https://arxiv.org/abs/2310.01796)) parses logs with an LLM and an
+adaptive cache of the templates it produces, cutting LLM queries by orders of magnitude on Loghub, the
+same benchmark family as the real-world domain above. LILAC extracts log templates; SYNAPSE-0 extracts
+typed fields under a user's schema, checks every number and text value against the input, and audits
+compiled answers statistically after promotion.
+
+**FrugalGPT** ([Chen, Zaharia and Zou, 2023](https://arxiv.org/abs/2305.05176)) sends each query through a
+cascade of models, cheapest first, and reports up to 98% lower cost at the accuracy of the best single
+model. SYNAPSE-0's fallback is a two-tier cascade of that kind; what it adds is a tier with no model at all.
+
 Response caches, including semantic caches, reuse a stored answer when a new prompt resembles an old
 one, so they cannot produce a value they have never seen. A compiled parser can, which is why it
 serves requests it was never shown.
